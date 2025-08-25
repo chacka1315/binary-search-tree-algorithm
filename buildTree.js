@@ -8,7 +8,7 @@ function buildTreeWithSortedArr(array, start = 0, end = array.length - 1) {
   const mid = start + Math.floor((end - start) / 2);
   const root = new Node(array[mid]);
   root.left = buildTreeWithSortedArr(array, start, mid - 1);
-  root.rigth = buildTreeWithSortedArr(array, mid + 1, end);
+  root.right = buildTreeWithSortedArr(array, mid + 1, end);
   return root;
 }
 
