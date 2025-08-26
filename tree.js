@@ -97,7 +97,7 @@ export class Tree {
     if (root === null) return;
 
     this.inOrderForEach(callback, root.left);
-    callback(root.data);
+    callback(root);
     this.inOrderForEach(callback, root.right);
   }
 
@@ -105,18 +105,18 @@ export class Tree {
     if (!callback) throw new Error("A callback is required!");
     if (root === null) return;
 
-    callback(root.data);
-    this.inOrderForEach(callback, root.left);
-    this.inOrderForEach(callback, root.right);
+    callback(root);
+    this.preOrderForEach(callback, root.left);
+    this.preOrderForEach(callback, root.right);
   }
 
   postOrderForEach(callback, root = this.#root) {
     if (!callback) throw new Error("A callback is required!");
     if (root === null) return;
 
-    this.inOrderForEach(callback, root.left);
-    this.inOrderForEach(callback, root.right);
-    callback(root.data);
+    this.postOrderForEach(callback, root.left);
+    this.postOrderForEach(callback, root.right);
+    callback(root);
   }
 
   height(value) {
@@ -144,7 +144,7 @@ export class Tree {
     }
   }
 
-  isBalanced() {
+  get isBalanced() {
     let balance = true;
     const getSubstreesHeightDifference = (root) => {
       const leftHeight = root.left ? 1 + this.height(root.left.data) : 0;
