@@ -1,4 +1,4 @@
 # Binary search tree
 
-I this project i'm implemeting a binay search tree and all
-the methods that help for handling thiis data structure.
+In this project i'm implemeting a binary search tree and all
+the methods that help for handling this data structure.
