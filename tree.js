@@ -67,7 +67,7 @@ export class Tree {
     return node;
   }
 
-  levelOrderForEach(callback = undefined) {
+  levelOrderForEach(callback) {
     if (!callback) throw new Error("A callback is required!");
     const root = this.#root;
     if (root === null) return;
@@ -75,7 +75,7 @@ export class Tree {
     let queue = [];
     queue.push(root);
     while (queue.length) {
-      callback(queue[0].data);
+      callback(queue[0]);
       if (queue[0].left) queue.push(queue[0].left);
       if (queue[0].right) queue.push(queue[0].right);
       queue.shift();
@@ -87,6 +87,7 @@ export class Tree {
 
     queue[0].left && queue.push(queue[0].left);
     queue[0].right && queue.push(queue[0].right);
+
     callback(queue.shift().data);
     this.levelOrderForEach(callback, queue);
   }
@@ -118,14 +119,50 @@ export class Tree {
     callback(root.data);
   }
 
-  length(value) {
+  height(value) {
     const root = this.find(value);
-    if (root === null) return "No such value in the tree!";
+    if (root === null) return null;
 
-    const getLength = (root) => {
+    const getHeight = (root) => {
       if (root === null) return -1;
-      return 1 + Math.max(getLength(root.left), getLength(root.right));
+      return 1 + Math.max(getHeight(root.left), getHeight(root.right));
     };
-    return getLength(root);
+    return getHeight(root);
+  }
+
+  depth(value, root = this.#root) {
+    if (root === null) return null;
+
+    if (value === root.data) return 0;
+
+    if (value < root.data) {
+      const leftDepth = this.depth(value, root.left);
+      return leftDepth !== null ? 1 + leftDepth : null;
+    } else {
+      const rightDepth = this.depth(value, root.right);
+      return rightDepth !== null ? 1 + rightDepth : null;
+    }
+  }
+
+  isBalanced() {
+    let balance = true;
+    const getSubstreesHeightDifference = (root) => {
+      const leftHeight = root.left ? 1 + this.height(root.left.data) : 0;
+      const rightHeight = root.right ? 1 + this.height(root.right.data) : 0;
+      if (Math.abs(leftHeight - rightHeight) > 1) {
+        balance = false;
+      }
+    };
+    this.levelOrderForEach(getSubstreesHeightDifference);
+    return balance;
+  }
+
+  reBalance() {
+    let array = [];
+    const getTreeArray = (root) => {
+      array.push(root.data);
+    };
+    this.levelOrderForEach(getTreeArray);
+    this.#root = buildTree(array);
   }
 }
