@@ -117,4 +117,15 @@ export class Tree {
     this.inOrderForEach(callback, root.right);
     callback(root.data);
   }
+
+  length(value) {
+    const root = this.find(value);
+    if (root === null) return "No such value in the tree!";
+
+    const getLength = (root) => {
+      if (root === null) return -1;
+      return 1 + Math.max(getLength(root.left), getLength(root.right));
+    };
+    return getLength(root);
+  }
 }
