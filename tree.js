@@ -52,4 +52,37 @@ export class Tree {
     }
     return root;
   }
+
+  find(value, root = this.#root) {
+    if (root === null) return null;
+    let node;
+    if (value === root.data) return root;
+
+    if (value < root.data) {
+      node = this.find(value, root.left);
+    } else {
+      node = this.find(value, root.right);
+    }
+    return node;
+  }
+
+  levelOrderForEach(callback, root = this.#root) {
+    if (root === null) return;
+    let queue = [];
+    queue.push(root);
+    while (queue.length) {
+      callback(queue[0].data);
+      if (queue[0].left) queue.push(queue[0].left);
+      if (queue[0].right) queue.push(queue[0].right);
+      queue.shift();
+    }
+  }
+
+  levelOrderForEachRec(callback, queue = [this.#root]) {
+    if (this.#root === null || !queue.length) return;
+    queue[0].left && queue.push(queue[0].left);
+    queue[0].right && queue.push(queue[0].right);
+    callback(queue.shift().data);
+    this.levelOrderForEach(callback, queue);
+  }
 }

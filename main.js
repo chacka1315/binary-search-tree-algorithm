@@ -6,7 +6,7 @@ const tree1 = new Tree(arr1);
 const tree2 = new Tree(arr2);
 // tree1.insert();
 tree1.print(tree1.root);
-tree1.deleteItem(4);
-tree1.print(tree1.root);
+tree1.levelOrderForEach(console.log);
+// tree1.find(4);
 
 // tree2.print(tree2.root);
