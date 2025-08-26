@@ -55,6 +55,7 @@ export class Tree {
 
   find(value, root = this.#root) {
     if (root === null) return null;
+
     let node;
     if (value === root.data) return root;
 
@@ -66,9 +67,11 @@ export class Tree {
     return node;
   }
 
-  levelOrderForEach(callback = undefined, root = this.#root) {
+  levelOrderForEach(callback = undefined) {
     if (!callback) throw new Error("A callback is required!");
+    const root = this.#root;
     if (root === null) return;
+
     let queue = [];
     queue.push(root);
     while (queue.length) {
@@ -81,9 +84,37 @@ export class Tree {
 
   levelOrderForEachRec(callback, queue = [this.#root]) {
     if (this.#root === null || !queue.length) return;
+
     queue[0].left && queue.push(queue[0].left);
     queue[0].right && queue.push(queue[0].right);
     callback(queue.shift().data);
     this.levelOrderForEach(callback, queue);
+  }
+
+  inOrderForEach(callback, root = this.#root) {
+    if (!callback) throw new Error("A callback is required!");
+    if (root === null) return;
+
+    this.inOrderForEach(callback, root.left);
+    callback(root.data);
+    this.inOrderForEach(callback, root.right);
+  }
+
+  preOrderForEach(callback, root = this.#root) {
+    if (!callback) throw new Error("A callback is required!");
+    if (root === null) return;
+
+    callback(root.data);
+    this.inOrderForEach(callback, root.left);
+    this.inOrderForEach(callback, root.right);
+  }
+
+  postOrderForEach(callback, root = this.#root) {
+    if (!callback) throw new Error("A callback is required!");
+    if (root === null) return;
+
+    this.inOrderForEach(callback, root.left);
+    this.inOrderForEach(callback, root.right);
+    callback(root.data);
   }
 }
