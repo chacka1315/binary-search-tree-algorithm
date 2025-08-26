@@ -66,7 +66,8 @@ export class Tree {
     return node;
   }
 
-  levelOrderForEach(callback, root = this.#root) {
+  levelOrderForEach(callback = undefined, root = this.#root) {
+    if (!callback) throw new Error("A callback is required!");
     if (root === null) return;
     let queue = [];
     queue.push(root);
